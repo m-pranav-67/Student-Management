@@ -1,0 +1,13 @@
+function validateSchema(req,res,next) {
+    const {name,email,department,age} = req.body
+    if(typeof(name)!=="string"||typeof(email)!=="string"||typeof(department)!=="string"||typeof(age)!=="number"){
+        return res.json({message:"Invalid Input type",success:false})
+    }
+    if(!name.trim||!email.trim||!department.trim||!age.trim){
+        return res.json({message:"Missing required fields",success:false})
+    }
+    if(age<18||age>50){
+        return res.json({message:"Age must be between 18 and 50",success:false})
+    }}
+
+export default validateSchema
