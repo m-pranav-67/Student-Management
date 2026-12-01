@@ -16,6 +16,7 @@ const studentSchema = new mongoose.Schema({
   department: {
     type: String,
     required: true,
+    trim: true,
   },
  age:{
     type:Number,
