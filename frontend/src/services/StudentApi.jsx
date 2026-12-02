@@ -26,3 +26,8 @@ export const deleteStudentById=async(id)=>{
     try{const response=await axios.delete(`${API_URL}/${id}`)
         return response.data}
     catch(error) {throw new Error("Cannot delete student by ID")}}
+
+export const registerStudent=async(studentData)=>{
+    try{const response=await axios.post(`${API_URL}/register`,studentData)
+        return response.data}
+    catch(error) {throw new Error("Cannot register student")}}

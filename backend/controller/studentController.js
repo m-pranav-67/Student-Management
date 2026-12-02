@@ -1,5 +1,21 @@
 import Student from '../model/Student.js'
 import { uploadToCloudinary } from '../utils/uploadToCloudinary.js'
+import bcrypt from 'bcrypt'
+
+export const registerStudent = async (req, res, next) => {
+    try {const hashedPassword = await bcrypt.hash(req.body.password, 10);
+         const student = await Student.create({
+            name: req.body.name,
+            email: req.body.email,
+            department: req.body.department,
+            age: req.body.age,
+            password: hashedPassword,
+            role: "student"});
+        res.status(201).json({ message: "Student registered successfully", student });
+    } catch (error) {
+        next(error);
+    }
+};
 
 export const getAllStudents = async (req, res, next) => {
     try {const students = await Student.find();
