@@ -1,8 +1,8 @@
-const errorHandler = (error,req,res,next) => {
-  console.log(error.message)
-  const statusCode=err.message||500;
+const errorHandler = (err,req,res,next) => {
+  console.log(err.message)
+  const statusCode=err.statusCode||500;
 
-  res.status(500).json({message:error.message||"internal server error",success:false})
+  res.status(500).json({message:err.message||"internal server error",success:false})
 }
 
 export default errorHandler

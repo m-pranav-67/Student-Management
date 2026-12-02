@@ -1,29 +1,38 @@
 import mongoose from "mongoose";
 
 const studentSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-    trim: true,
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      lowercase: true,
+    },
+    department: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+  age:{
+      type:Number,
+      min:18,
+      max:50,
+      required:true,
   },
-  email: {
-    type: String,
-    required: true,
-    unique: true,
-    trim: true,
-    lowercase: true,
+  imageurl:{
+    type:String,
+    default:""
   },
-  department: {
-    type: String,
-    required: true,
-    trim: true,
-  },
- age:{
-    type:Number,
-    min:18,
-    max:50,
-    required:true,
- }
+  impagePublicId:{
+    type:String,
+    default:""
+  }  
 });
 const student = mongoose.model("Student", studentSchema);
+
 export default student;

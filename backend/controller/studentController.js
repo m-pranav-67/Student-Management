@@ -1,21 +1,34 @@
 import Student from '../model/Student.js'
+import { uploadToCloudinary } from '../utils/uploadToCloudinary.js'
 
 export const getAllStudents = async (req, res, next) => {
     try {const students = await Student.find();
         res.status(200).json(students);
-    } catch (error) {
+    } catch (error) { 
         next(error);
     }
 }
 
 export const createStudent = async (req, res, next) => {
-    try {const student = await Student.create(req.body);
-        res.status(201).json(student);
-    } catch (error) {
-        next(error);
-    }
+   try{
+        let imageUrl = '';
+        let imagePublicId = '';
+        if(req.file) {
+            const result = await uploadToCloudinary(req.file.buffer);
+            imageUrl = result.secure_url;
+            imagePublicId = result.public_id;}
+        else{return res.status(400).json({message:"No file uploaded"})}
+        const student = await Student.create({
+                name: req.body.name,
+                email: req.body.email,
+                department: req.body.department,
+                age: req.body.age,
+                imageurl: imageUrl,
+                impagePublicId: imagePublicId})
+        res.status(201).json({message:"Student created successfully",student})
+        if(!student){return res.status(400).json({message:"Student not created"})}
+    }catch(error){next(error)}
 }
-
 export const getStudentById = async (req, res, next) => {
     try {const student = await Student.findById(req.params.id);
         if (!student) {
