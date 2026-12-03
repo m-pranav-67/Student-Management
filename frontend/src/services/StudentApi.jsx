@@ -31,3 +31,13 @@ export const registerStudent=async(studentData)=>{
     try{const response=await axios.post(`${API_URL}/register`,studentData)
         return response.data}
     catch(error) {throw new Error("Cannot register student")}}
+
+export const loginStudent=async(data)=>{
+    try{const response=await axios.post(`${API_URL}/login`,data,{withCredentials:true})
+        return response.data}
+    catch(error) {throw new Error("Cannot login student")}}
+
+export const getProfile=async()=>{
+    try{const response=await axios.get(`${API_URL}/profile`,{withCredentials:true})
+        return response.data}
+    catch(error) {throw new Error("Cannot fetch profile")}}

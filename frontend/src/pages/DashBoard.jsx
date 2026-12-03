@@ -10,7 +10,7 @@ import { Heading3 } from 'lucide-react'
 
   const DashBoard = () => {
     const[students,setstudents]=useState([])
-    useEffect(()=>{document.title={"Student Count:":students.length}},[students])
+    useEffect(()=>{document.title=`Student Count: ${students.length}`},[students])
     const addStudent=(student)=>{
       setstudents([...students,student])
     }
