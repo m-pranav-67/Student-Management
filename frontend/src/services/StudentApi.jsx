@@ -41,3 +41,8 @@ export const getProfile=async()=>{
     try{const response=await axios.get(`${API_URL}/profile`,{withCredentials:true})
         return response.data}
     catch(error) {throw new Error("Cannot fetch profile")}}
+
+export const askAi=async(question)=>{
+    try{const response=await axios.post(`${API_URL}/ai`,{question})
+        return response.data}
+    catch(error) {throw new Error(error.response?.data?.message || "Cannot get AI response")}}
