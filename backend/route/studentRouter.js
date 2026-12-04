@@ -3,24 +3,21 @@ import { getAllStudents, createStudent, getStudentById, updateStudentById,regist
 import validateSchema from "../middleware/validateSchema.js";
 import upload from "../middleware/upload.js";
 import authMiddleware from "../middleware/authMiddleware.js";
+import roleMiddleware from "../middleware/roleMiddleware.js";
+import askGemini from "../controller/aiController.js"
+import aiRateLimiter from "../middleware/aiRateLimiter.js"
 
 const router = express.Router();
 
-router.get("/",getAllStudents)
-router.post("/",upload.single("File"),validateSchema,createStudent)
 router.post("/login",loginStudent)
 router.post("/register",registerStudent)
-router.post("")
-router.get("/profile",authMiddleware,getProfile)
-router.get("/:id",getStudentById)
-router.put("/:id",validateSchema,updateStudentById)
-router.delete("/:id",deleteStudentById)
+router.post("/",authMiddleware,roleMiddleware("admin"),upload.single("file"),validateSchema,createStudent)
+router.get("/",authMiddleware,roleMiddleware("admin","student"),getAllStudents)
+router.get("/profile",authMiddleware,roleMiddleware("admin","student"),getProfile)  
+router.post("/ai",aiRateLimiter,askGemini)
+router.get("/:id",roleMiddleware("admin","student"),getStudentById)
+router.put("/:id",roleMiddleware("admin"),updateStudentById)
+router.delete("/:id",roleMiddleware("admin"),deleteStudentById)
 
-// router.post("/upload",upload.single("file"),(req,res)=>{
-//     if(!req.file){
-//         return res.status(400).json({message:"No file uploaded"})
-//     }
-//     res.status(200).json({message:"File uploaded successfully",file:req.file})
-// })
 
 export default router;
