@@ -30,7 +30,7 @@ const AiChat = () => {
         </CardContent>
       </Card>
     </div>
-  )
+  ) 
 }
 
 export default AiChat
