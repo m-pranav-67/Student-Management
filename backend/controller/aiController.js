@@ -1,4 +1,5 @@
 import ai from "../config/gemini.js"
+import sanitizeOutput from "../utils/sanitizeOutput.js"
 
 const askGemini = async (req,res,next)=> {
     try{
@@ -8,7 +9,7 @@ const askGemini = async (req,res,next)=> {
         const response = await ai.models.generateContent({
             model:"gemini-3.5-flash-lite",
             contents:question.trim()})
-        const ans=response.text
+        const ans=sanitizeOutput(response.text||"")
         return res.status(200).json({succes:true,ans})
     }catch(error){next(error)}
 }
