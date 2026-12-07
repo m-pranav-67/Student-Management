@@ -8,7 +8,7 @@ const askGemini = async (req,res,next)=> {
             return res.status(400).json({message:"Enter the question"})}
         const response = await ai.models.generateContent({
             model:"gemini-3.5-flash-lite",
-            contents:question.trim()})
+            contents:question.trim()})  
         const ans=sanitizeOutput(response.text||"")
         return res.status(200).json({succes:true,ans})
     }catch(error){next(error)}

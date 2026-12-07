@@ -2,7 +2,7 @@ import {useState} from "react";
 import {loginStudent} from "../services/StudentApi"
 import {Button} from "@/components/ui/button"
 
-function Login(){
+function Login({onLogin}){
     const [email,setEmail] = useState("")
     const [password,setPassword] = useState("")
 
@@ -11,6 +11,7 @@ function Login(){
         try{
             const response = await loginStudent({email:email,password:password})
             console.log("Login successful",response)
+            onLogin()
         }catch(error){
             console.error("Error in login",error)}}
     

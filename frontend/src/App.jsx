@@ -1,9 +1,9 @@
-import React from 'react'
+import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
 import Footer from './components/Footer'
 import DashBoard from './pages/DashBoard'
-import { Route,Routes } from 'react-router-dom'
+import { Route, Routes, useNavigate } from 'react-router-dom'
 import About from './components/About'
 import Students from './components/Students'
 import Settings from './components/Settings'
@@ -15,6 +15,21 @@ import Profile from './pages/Profile'
 import AiChat from './components/AiChat'
 
 const App = () => {
+  const navigate = useNavigate();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const handleLogin = () => {
+    setIsLoggedIn(true);
+    navigate('/');
+  };
+
+  if (!isLoggedIn) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+        <Login onLogin={handleLogin} />
+      </div>
+    );
+  }
+
   
   return (
     <div>
@@ -27,7 +42,7 @@ const App = () => {
           <Route path='/students' element={<Students/>}/>
           <Route path='/settings' element={<Settings/>}/>
           <Route path='/help' element={<Help/>}/>
-          <Route path='/login' element={<Login/>}/>
+          <Route path='/login' element={<Login onLogin={handleLogin} />}/>
           <Route path='/crash' element={<Crash/>}/>
           <Route path='/register' element={<Register/>}/>
           <Route path='/profile' element={<Profile/>}/>
