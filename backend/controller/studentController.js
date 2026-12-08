@@ -52,21 +52,74 @@ export const getAllStudents = async (req, res, next) => {
 }
 
 export const createStudent = async (req, res, next) => {
-  try {const { password, name, email, department, age } = req.body;
+  try {
+    const {
+      name,
+      email,
+      department,
+      age,
+      password,
+      imageUrl = "",
+    } = req.body ?? {};
+
+    if (
+      typeof name !== "string" ||
+      !name.trim() ||
+      typeof email !== "string" ||
+      !email.trim() ||
+      typeof department !== "string" ||
+      !department.trim()
+    ) {
+      return res.status(400).json({ message: "Invalid student details" });
+    }
+
     if (typeof password !== "string" || !password.trim()) {
-        return res.status(400).json({ message: "Password is required" });}
-    if (!req.file) {
-        return res.status(400).json({ message: "No file uploaded" });}
+      return res.status(400).json({ message: "Password is required" });
+    }
+
+    const numericAge = Number(age);
+    if (!Number.isFinite(numericAge) || numericAge < 18 || numericAge > 50) {
+      return res.status(400).json({ message: "Age must be between 18 and 50" });
+    }
+
+    if (typeof imageUrl !== "string") {
+      return res.status(400).json({ message: "imageUrl must be a string" });
+    }
+
+    let storedImageUrl = imageUrl.trim();
+    let imagePublicId = "";
+
+    if (req.file) {
+      const image = await uploadToCloudinary(req.file.buffer);
+      storedImageUrl = image.secure_url;
+      imagePublicId = image.public_id;
+    }
+
     const hashedPassword = await bcrypt.hash(password, 10);
-    const image = await uploadToCloudinary(req.file.buffer);
-    const student = await Student.create({name,email,department,age,password: hashedPassword,imageurl: image.secure_url,impagePublicId: image.public_id,});
+    const student = await Student.create({
+      name,
+      email,
+      department,
+      age: numericAge,
+      password: hashedPassword,
+      imageurl: storedImageUrl,
+      impagePublicId: imagePublicId,
+    });
+
     const studentResponse = student.toObject();
     delete studentResponse.password;
-    logger.info("Student added successfully with ID: ",{ StudentId:student._id});
-    return res.status(201).json({message: "Student created successfully",student: studentResponse,});
+
+    logger.info("Student added successfully with ID: ", {
+      StudentId: student._id,
+    });
+    return res.status(201).json({
+      message: "Student created successfully",
+      student: studentResponse,
+    });
   } catch (error) {
     logger.error("Error creating student: ", { error: error.message });
-    next(error);}
+    next(error);
+  }
 };
 
 export const getStudentById = async (req, res, next) => {

@@ -1,2 +1,42 @@
 {"StudentId":"6b10f42ef8e6aad9d20b7367","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-07T09:28:48.057Z"}
 {"StudentId":"6b10f42ef8e6aad9d20b7367","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-07T09:28:56.746Z"}
+{"StudentId":"6b10f42ef8e6aad9d20b7367","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-08T03:53:21.589Z"}
+{"StudentId":"6b124669a2ef6b9901cd117f","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-08T07:43:22.229Z"}
+{"StudentId":"6b124669a2ef6b9901cd117f","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-08T07:44:51.675Z"}
+{"StudentId":"6b124669a2ef6b9901cd117f","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-08T07:45:24.779Z"}
+{"StudentId":"6b124669a2ef6b9901cd117f","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-08T08:53:21.789Z"}
+{"StudentId":"6b17c581929f981e7b3930df","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T08:53:22.942Z"}
+{"StudentId":"6b124669a2ef6b9901cd117f","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-08T08:53:56.157Z"}
+{"StudentId":"6b17c5a41acd5e20bc395c7b","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T08:53:56.411Z"}
+{"StudentId":"6b124669a2ef6b9901cd117f","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-08T08:54:17.978Z"}
+{"StudentId":"6b17c5ba2e3c10d3234a93be","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T08:54:18.197Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T09:33:11.201Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T09:39:15.752Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T09:43:17.276Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T09:44:57.040Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T09:46:13.349Z"}
+{"error":"image is not defined","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T09:46:13.451Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T09:52:37.895Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T10:08:30.744Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:08:30.972Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:08:32.807Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T10:10:00.868Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:10:01.061Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:10:01.198Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T10:12:59.796Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:12:59.957Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:13:00.127Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T10:13:48.397Z"}
+{"StudentId":"6b17d85c3065d3f131c9c818","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T10:13:48.584Z"}
+{"StudentId":"6b17d85c3065d3f131c9c819","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T10:13:48.712Z"}
+{"StudentId":"6b17d85c3065d3f131c9c819","level":"info","message":"Updated student by ID successfully with ID: ","timestamp":"2026-12-08T10:13:48.805Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T10:14:05.329Z"}
+{"StudentId":"6b17d86df8777b15eaac4a6e","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T10:14:05.530Z"}
+{"StudentId":"6b17d86df8777b15eaac4a6f","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T10:14:05.655Z"}
+{"error":"Plan executor error during findAndModify :: caused by :: E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"updatedtest\" }","level":"error","message":"Error updating student: ","timestamp":"2026-12-08T10:14:05.771Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-08T10:16:59.848Z"}
+{"StudentId":"6b17d91b69fb623fecdf8067","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T10:17:00.010Z"}
+{"StudentId":"6b17d91c69fb623fecdf8068","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T10:17:00.146Z"}
+{"StudentId":"6b17d91c69fb623fecdf8068","level":"info","message":"Updated student by ID successfully with ID: ","timestamp":"2026-12-08T10:17:00.242Z"}
+{"StudentId":"6b17d91c69fb623fecdf8069","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T10:17:00.400Z"}
+{"StudentId":"6b17d91c69fb623fecdf806a","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T10:17:00.534Z"}

@@ -1,0 +1,8 @@
+{"error":"image is not defined","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T09:46:13.451Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:08:30.972Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:08:32.807Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:10:01.061Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:10:01.198Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:12:59.957Z"}
+{"error":"E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"test@gmail.com\" }","level":"error","message":"Error creating student: ","timestamp":"2026-12-08T10:13:00.127Z"}
+{"error":"Plan executor error during findAndModify :: caused by :: E11000 duplicate key error collection: test.students index: email_1 dup key: { email: \"updatedtest\" }","level":"error","message":"Error updating student: ","timestamp":"2026-12-08T10:14:05.771Z"}
