@@ -1,5 +1,5 @@
 import express from "express";
-import { getAllStudents, createStudent, getStudentById, updateStudentById,registerStudent,loginStudent ,getProfile,deleteStudentById } from "../controller/studentController.js";
+import { getAllStudents, createStudent, getStudentById, updateStudentById,registerStudent,loginStudent,logoutStudent,getProfile,deleteStudentById } from "../controller/studentController.js";
 import validateSchema from "../middleware/validateSchema.js";
 import upload from "../middleware/upload.js";
 import authMiddleware from "../middleware/authMiddleware.js";
@@ -10,6 +10,7 @@ import aiRateLimiter from "../middleware/aiRateLimiter.js"
 const router = express.Router();
 
 router.post("/login",loginStudent)
+router.post("/logout",logoutStudent)
 router.post("/register",registerStudent)
 router.post("/",authMiddleware,roleMiddleware("admin"),upload.single("file"),validateSchema,createStudent)
 router.get("/",authMiddleware,roleMiddleware("admin","student"),getAllStudents)

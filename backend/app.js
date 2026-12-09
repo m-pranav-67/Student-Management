@@ -11,7 +11,7 @@ import cookieParser from 'cookie-parser';
 
 
 const app = express();
-app.use(cors({origin: "http://localhost:5173",credentials: true}));
+app.use(cors({origin: process.env.CLIENT_URL,credentials: true}));
 
 app.use(express.json()) 
 app.use(helmet())
@@ -24,5 +24,10 @@ app.get('/api/student',(req,res)=>{
 app.get('/api/test',(req,res,next)=>{
     next(new Error("Internal Server Error(Demo)"))
 })
+
+app.get("/health",(req,res)=>{
+    res.status(200).json({status:"healthy"}) 
+})
+
 app.use(errorHandler)
 export default app;

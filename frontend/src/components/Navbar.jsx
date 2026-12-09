@@ -1,7 +1,18 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 
-function Navbar() {
+function Navbar({onLogout}) {
+    const [logoutError, setLogoutError] = React.useState("")
+
+    const handleLogout = async () => {
+        setLogoutError("")
+        try {
+            await onLogout()
+        } catch (error) {
+            setLogoutError(error.message)
+        }
+    }
+
     return(
            <nav className='bg-sky-300 border-b border-gray-200 px-6 py-4 flex items-center justify-between'>
                 <div> <h1 className='text-xl font-bold cursor-pointer'>Student Management System</h1>
@@ -11,8 +22,9 @@ function Navbar() {
                 <Link to ='/' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'>Dashboard</Link>
                 <Link to='/profile' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'> Profile </Link>
                 <Link to='/register' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'> Register </Link>
-                <Link to='/help' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'> Logout </Link>
+                <button type='button' onClick={handleLogout} className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'>Logout</button>
                 </div>
+                {logoutError && <p role='alert' className='text-red-700'>{logoutError}</p>}
             </nav>
     )
 }

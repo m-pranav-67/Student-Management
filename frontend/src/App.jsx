@@ -13,6 +13,7 @@ import Crash from './pages/Crash'
 import Register from './pages/Register'
 import Profile from './pages/Profile'
 import AiChat from './components/AiChat'
+import { logoutStudent } from './services/StudentApi'
 
 const App = () => {
   const navigate = useNavigate();
@@ -20,6 +21,11 @@ const App = () => {
   const handleLogin = () => {
     setIsLoggedIn(true);
     navigate('/');
+  };
+  const handleLogout = async () => {
+    await logoutStudent();
+    setIsLoggedIn(false);
+    navigate('/login', { replace: true });
   };
 
   if (!isLoggedIn) {
@@ -33,7 +39,7 @@ const App = () => {
   
   return (
     <div>
-      <Navbar/>
+      <Navbar onLogout={handleLogout}/>
       <div className='flex '>
         <Sidebar/>
         <Routes>
