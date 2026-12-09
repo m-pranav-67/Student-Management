@@ -13,7 +13,14 @@ const httpServer = createServer(app);
 
 
 const io = new Server(httpServer, {
-    cors: {origin:process.env.CLIENT_URL || "http://localhost:5173",credentials: true}
+    cors: {
+        origin: [
+            "http://localhost:5173",
+            "https://student-management-eight-ruby.vercel.app",
+            process.env.CLIENT_URL,
+        ].filter(Boolean),
+        credentials: true,
+    }
 });
 
 io.use(socketAuth);
