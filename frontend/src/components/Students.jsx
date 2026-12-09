@@ -7,8 +7,9 @@ import {getAllStudents,createStudent,getStudentById,updateStudentById,deleteStud
 
 function Students() {
     const [students,setStudents]=useState([])
-    const [formData,setFormData]=useState({name:"",email:"",department:"",age:""})
+    const [formData,setFormData]=useState({name:"",email:"",department:"",age:"",password:"",role:"student"})
     const [editId,setEditId]=useState(null)
+    const [error,setError]=useState("")
 
     const fetchStudents=async()=>{
     try{
@@ -26,6 +27,7 @@ function Students() {
 
     const handleSubmit=async(e)=>{
         e.preventDefault()
+        setError("")
         try{
             const studentData={...formData, age:Number(formData.age)}
             if(editId){
@@ -34,18 +36,19 @@ function Students() {
             else{
                 await createStudent(studentData)
                 console.log("Student created successfully")}
-            setFormData({name:"",email:"",department:"",age:""})
+            setFormData({name:"",email:"",department:"",age:"",password:"",role:"student"})
             setEditId(null)
             fetchStudents()}
         catch(error){
+            setError(error.message)
             console.error("Error submitting form:",error)}}
 
     const handleCancel=()=>{
-        setFormData({name:"",email:"",department:"",age:""})
+        setFormData({name:"",email:"",department:"",age:"",password:"",role:"student"})
         setEditId(null)}        
 
     const handleEdit=(s)=>{
-        setFormData({name:s.name,email:s.email,department:s.department,age:s.age})
+        setFormData({name:s.name,email:s.email,department:s.department,age:s.age,password:"",role:s.role||"student"})
         setEditId(s._id)}
     
     const handleDelete = async(id)=>{
@@ -70,8 +73,16 @@ function Students() {
             <br/>
             <input type="number" name="age" placeholder='Age' value={formData.age} onChange={handleChange} min="18" max="50" required/>
             <br/>
-            <Button variant="primary" type="submit">{editId? "Update Student":"Add Student"}</Button>
+            <input type="password" name="password" placeholder='Password' value={formData.password} onChange={handleChange} required={!editId}/>
+            <br/>
+            <select name="role" value={formData.role} onChange={handleChange}>
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+            </select>
+            <br/>
+            <Button type="submit">{editId? "Update Student":"Add Student"}</Button>
             {editId && (<Button variant="secondary" onClick={handleCancel}>Cancel</Button>)}
+            {error && <p className='text-red-500 text-sm mt-2'>{error}</p>}
             </form>
             <hr/>
             <h2>Students List</h2>
@@ -82,6 +93,7 @@ function Students() {
                         <th>Email</th>
                         <th>Department</th>
                         <th>Age</th>
+                        <th>Role</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -92,6 +104,7 @@ function Students() {
                             <td>{s.email}</td>
                             <td>{s.department}</td>
                             <td>{s.age}</td>
+                            <td>{s.role || "student"}</td>
                             <td> <Button variant="primary" onClick={() => handleEdit(s)}>Edit</Button> </td>
                             <td> <Button variant="danger" onClick={() => handleDelete(s._id)}>Delete</Button></td>
                          </tr>))}       

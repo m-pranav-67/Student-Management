@@ -40,3 +40,23 @@
 {"StudentId":"6b17d91c69fb623fecdf8068","level":"info","message":"Updated student by ID successfully with ID: ","timestamp":"2026-12-08T10:17:00.242Z"}
 {"StudentId":"6b17d91c69fb623fecdf8069","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T10:17:00.400Z"}
 {"StudentId":"6b17d91c69fb623fecdf806a","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-08T10:17:00.534Z"}
+{"StudentId":"6b10f42ef8e6aad9d20b7367","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-09T03:21:36.645Z"}
+{"StudentId":"6b10f42ef8e6aad9d20b7367","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-09T03:30:53.704Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:30:53.973Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:30:54.091Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:30:58.016Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:30:58.382Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:33:34.295Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:33:34.534Z"}
+{"StudentId":"6b10f42ef8e6aad9d20b7367","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-09T03:34:55.906Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:34:56.079Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:34:56.168Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:34:58.803Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:34:58.904Z"}
+{"StudentId":"6b124669a2ef6b9901cd117f","level":"info","message":"Student logged in successfully with ID: ","timestamp":"2026-12-09T03:35:51.761Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:35:57.635Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:35:57.720Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:37:11.682Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:37:11.912Z"}
+{"StudentId":"6b18cd570e9afb219a592a0e","level":"info","message":"Student added successfully with ID: ","timestamp":"2026-12-09T03:39:03.571Z"}
+{"level":"info","message":"Fetched all students.","timestamp":"2026-12-09T03:39:03.899Z"}
