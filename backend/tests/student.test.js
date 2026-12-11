@@ -37,7 +37,7 @@ dotenv.config({quiet:true});
     });
     const updatedStud={
         name:"updatedTest",
-        email:"updatedTest",
+        email:`updated-${Date.now()}-${Math.random().toString(16).slice(2)}@gmail.com`,
         department:"CSE",
         age:25,
         password:"updatedTest@123",
