@@ -15,8 +15,6 @@ const httpServer = createServer(app);
 const io = new Server(httpServer, {
     cors: {
         origin: [
-            "http://localhost:5173",
-            "https://student-management-eight-ruby.vercel.app",
             process.env.CLIENT_URL,
         ].filter(Boolean),
         credentials: true,
