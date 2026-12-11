@@ -3,12 +3,19 @@ import mongoose from "mongoose";
 import request from "supertest";
 import connectDB from "../config/db.js";
 import app from "../app.js";
+import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 dotenv.config({quiet:true});
 
 
+    let authCookie;
     beforeAll(async () => {
         await connectDB();
+        const token = jwt.sign(
+            { id: new mongoose.Types.ObjectId().toString(), role: "admin" },
+            process.env.JWT_SECRET
+        );
+        authCookie = `token=${token}`;
     },30000);
 
     afterAll(async () => {
@@ -40,19 +47,19 @@ dotenv.config({quiet:true});
     describe("Student API Testing", () => { 
 
         test("GET Students",async()=>{
-            const res = await request(app).get("/api/students")
+            const res = await request(app).get("/api/students").set("Cookie", authCookie)
         expect(res.statusCode).toBe(200)})
 
         test("POST Student",async()=>{
-            const res = await request(app).post("/api/students").send(makeTestStudent())
+            const res = await request(app).post("/api/students").set("Cookie", authCookie).send(makeTestStudent())
             expect(res.statusCode).toBe(201)
             studentId=res.body.student._id})
         
         test("PUT Student",async()=>{
-            const res = await request(app).post("/api/students").send(makeTestStudent())
+            const res = await request(app).post("/api/students").set("Cookie", authCookie).send(makeTestStudent())
             expect(res.statusCode).toBe(201)
             studentId=res.body.student._id
-            const res2 = await request(app).put(`/api/students/${studentId}`).send(updatedStud)
+            const res2 = await request(app).put(`/api/students/${studentId}`).set("Cookie", authCookie).send(updatedStud)
             expect(res2.statusCode).toBe(200)})
         
         
