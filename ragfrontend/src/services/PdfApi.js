@@ -1,7 +1,12 @@
 import axios from "axios";
 
+const apiBaseUrl = import.meta.env.VITE_API_URL;
+if (!apiBaseUrl) {
+  throw new Error("VITE_API_URL must be set");
+}
+
 const API = axios.create({
-  baseURL: "http://localhost:5000/api/documents"
+  baseURL: apiBaseUrl
 });
 
 // Upload PDF

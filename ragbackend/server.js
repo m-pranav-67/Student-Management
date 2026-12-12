@@ -9,7 +9,12 @@ dotenv.config();
 
 const app = express()
 
-app.use(cors({origin:"http://localhost:5173",credentials:true}))
+const frontendUrl = process.env.FRONTEND_URL
+if (!frontendUrl) {
+    throw new Error("FRONTEND_URL must be set")
+}
+
+app.use(cors({origin:frontendUrl,credentials:true}))
 app.use(express.json())
 
 const PORT = process.env.PORT || 5000;
