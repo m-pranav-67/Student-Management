@@ -1,8 +1,8 @@
 import axios from "axios";
 
-const apiBaseUrl = import.meta.env.BACKEND_URL;
+const apiBaseUrl = import.meta.env.VITE_BACKEND_URL;
 if (!apiBaseUrl) {
-  throw new Error("BACKEND_URL must be set");
+  throw new Error("VITE_BACKEND_URL must be set");
 }
 
 const API = axios.create({
